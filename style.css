@@ -1,0 +1,238 @@
+/* ===== RESET & BASE ===== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #0a0e14;
+  color: #c5c8c6;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+}
+
+/* ===== APP CONTAINER ===== */
+#app {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 10px 12px 6px;
+}
+
+/* ===== HEADER ===== */
+#header {
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(197, 200, 198, 0.08);
+  margin-bottom: 6px;
+}
+
+.header-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.header-top h1 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 15px;
+  font-weight: 500;
+  color: #e6e8e6;
+  letter-spacing: 2px;
+}
+
+.header-usd {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: #4a9eff;
+  letter-spacing: 1px;
+  opacity: 0.8;
+}
+
+.header-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+#updated-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: #6a6e6a;
+}
+
+#refresh-btn {
+  background: none;
+  border: 1px solid rgba(197, 200, 198, 0.1);
+  color: #6a6e6a;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 1px 5px;
+  border-radius: 3px;
+  line-height: 1;
+  transition: all 0.15s ease;
+  font-family: sans-serif;
+}
+
+#refresh-btn:hover {
+  color: #c5c8c6;
+  border-color: rgba(197, 200, 198, 0.25);
+}
+
+#refresh-btn:active {
+  color: #4a9eff;
+}
+
+#refresh-btn.spinning {
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ===== GRID ===== */
+#grid-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 8px;
+  align-content: start;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+}
+
+.rate-row {
+  display: flex;
+  align-items: center;
+  padding: 3px 4px;
+  border-radius: 2px;
+  height: 25px;
+  min-height: 25px;
+}
+
+.rate-row:nth-child(odd) {
+  background: rgba(197, 200, 198, 0.02);
+}
+
+.rate-row:nth-child(even) {
+  background: transparent;
+}
+
+.flag {
+  font-size: 12px;
+  width: 18px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  color: #8b9098;
+  width: 34px;
+  flex-shrink: 0;
+  letter-spacing: 0.3px;
+}
+
+.asterisk {
+  color: #4a5568;
+  font-size: 10px;
+  width: 6px;
+  flex-shrink: 0;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.rate {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  font-weight: 400;
+  color: #e2e4e2;
+  text-align: right;
+  flex: 1;
+  letter-spacing: 0.2px;
+}
+
+/* ===== FOOTER ===== */
+#footer {
+  padding-top: 6px;
+  border-top: 1px solid rgba(197, 200, 198, 0.06);
+  margin-top: 6px;
+}
+
+.footnote {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: #4a5568;
+  letter-spacing: 0.2px;
+}
+
+/* ===== ERROR ===== */
+#error-overlay {
+  position: fixed;
+  inset: 0;
+  background: #0a0e14;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  z-index: 100;
+}
+
+#error-overlay.hidden {
+  display: none;
+}
+
+.error-msg {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  color: #6a6e6a;
+}
+
+#retry-btn {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: #4a9eff;
+  background: rgba(74, 158, 255, 0.08);
+  border: 1px solid rgba(74, 158, 255, 0.2);
+  padding: 6px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+#retry-btn:hover {
+  background: rgba(74, 158, 255, 0.15);
+}
+
+/* ===== LOADING STATE ===== */
+.rate-row.loading .rate {
+  background: rgba(197, 200, 198, 0.05);
+  border-radius: 2px;
+  color: transparent;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (min-width: 500px) {
+  #app {
+    padding: 16px 20px 10px;
+  }
+}

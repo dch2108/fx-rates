@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>FX Rates</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="app">
+    <header id="header">
+      <div class="header-top">
+        <h1>FX RATES</h1>
+        <span class="header-usd">USD BASE</span>
+      </div>
+      <div class="header-meta">
+        <span id="updated-time">Loading...</span>
+        <button id="refresh-btn" title="Refresh rates" aria-label="Refresh rates">↻</button>
+      </div>
+    </header>
+
+    <div id="grid-container">
+      <div id="col-left" class="col"></div>
+      <div id="col-right" class="col"></div>
+    </div>
+
+    <footer id="footer">
+      <span class="footnote">* = per 1 unit (inverse)</span>
+    </footer>
+  </div>
+
+  <div id="error-overlay" class="hidden">
+    <div class="error-msg">Data unavailable</div>
+    <button id="retry-btn">Retry</button>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
