@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const API_URL = 'https://open.er-api.com/v6/latest/USD';
+  const API_BASE = 'https://open.er-api.com/v6/latest/USD';
 
   // Currencies quoted as XXX/USD (inverse)
   const INVERSE_CURRENCIES = new Set(['GBP', 'EUR', 'AUD', 'NZD']);
@@ -119,7 +119,7 @@
     errorOverlay.classList.add('hidden');
 
     try {
-      const res = await fetch(API_URL);
+      const res = await fetch(API_BASE + '?_=' + Date.now());
       if (!res.ok) throw new Error('API error');
       const data = await res.json();
 
@@ -127,7 +127,15 @@
 
       lastFetchTime = Date.now();
       renderColumns(data.rates);
-      updateTimeDisplay();
+
+      // Show the API's own "last updated" time if available
+      if (data.time_last_update_utc) {
+        const apiDate = new Date(data.time_last_update_utc);
+        const opts = { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZoneName: 'short' };
+        updatedTimeEl.textContent = 'Rates: ' + apiDate.toLocaleString(undefined, opts);
+      } else {
+        updateTimeDisplay();
+      }
 
     } catch (err) {
       console.error('Failed to fetch rates:', err);
@@ -146,6 +154,23 @@
 
   // Fetch on load
   fetchRates();
+
+  // Auto-refresh when page becomes visible (e.g. switching back to the app)
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && lastFetchTime) {
+      // Re-fetch if data is older than 5 minutes
+      if (Date.now() - lastFetchTime > 5 * 60 * 1000) {
+        fetchRates();
+      }
+    }
+  });
+
+  // Also refresh on focus (belt and suspenders for iOS PWA)
+  window.addEventListener('focus', function () {
+    if (lastFetchTime && Date.now() - lastFetchTime > 5 * 60 * 1000) {
+      fetchRates();
+    }
+  });
 
   // Update relative time display every 30s
   setInterval(updateTimeDisplay, 30000);
